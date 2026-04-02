@@ -5,41 +5,60 @@
  * This program will make neopxels light up
 */
 
-// Assume 'light' is a variable reading from a sensor (0-255)
-let lightValue: number = input.lightLevel();
-let pixels = neopixel.create(DigitalPin.P1, 4, NeoPixelMode.RGB);
+//variables
+let lightLevels: number = 0
+const myNeopixelStrip = neopixel.create(DigitalPin.P16, 4, NeoPixelMode.RGB)
 
-forever(function () {
-    lightValue = input.lightLevel();
 
-    // Turn all pixels off initially to reset the state
-    pixels.clear();
+//setup
+basic.showIcon(IconNames.Happy)
+myNeopixelStrip.clear()
+myNeopixelStrip.showRainbow()
+myNeopixelStrip.show()
 
-    // Condition 1: <= 51 (0 Neopixels)
-    if (lightValue <= 51) {
-        // No pixels are set, clear() already handled this
+
+// light up neopixels 
+input.onButtonPressed(Button.A, function () {
+    lightLevels = input.lightLevel()
+
+
+    // light level 
+    basic.showNumber(lightLevels)
+    myNeopixelStrip.clear()
+
+
+    //if > 52 then...
+    if (lightLevels > 52) {
+        myNeopixelStrip.setPixelColor(0, neopixel.colors(NeoPixelColors.Red))
+
     }
 
-    // Condition 2: > 52 (At least 1 Neopixel)
-    if (lightValue > 52) {
-        pixels.setPixelColor(0, NeoPixelColors.White);
+
+    //if > 104 then...
+    if (lightLevels > 104) {
+        myNeopixelStrip.setPixelColor(1, neopixel.colors(NeoPixelColors.Red))
+
     }
 
-    // Condition 3: > 104 (At least 2 Neopixels)
-    if (lightValue > 104) {
-        pixels.setPixelColor(1, NeoPixelColors.White);
+
+    //if > 156 then...
+    if (lightLevels > 156) {
+        myNeopixelStrip.setPixelColor(2, neopixel.colors(NeoPixelColors.Red))
+
     }
 
-    // Condition 4: > 156 (At least 3 Neopixels)
-    if (lightValue > 156) {
-        pixels.setPixelColor(2, NeoPixelColors.White);
+
+    //if > 208 then....
+    if (lightLevels > 208) {
+        myNeopixelStrip.setPixelColor(3, neopixel.colors(NeoPixelColors.Red))
+
     }
 
-    // Condition 5: > 208 (At least 4 Neopixels)
-    if (lightValue > 208) {
-        pixels.setPixelColor(3, NeoPixelColors.White);
-    }
 
-    pixels.show();
-    pause(100); // Small pause to prevent flickering
+    myNeopixelStrip.show()
+    basic.showIcon(IconNames.Happy)
+    myNeopixelStrip.clear()
+    myNeopixelStrip.show()
+
 })
+
